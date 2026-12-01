@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+    <div class="app">
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <h1>Profile</h1>
+              <p>Kelola informasi pribadi dan preferensi keuanganmu.</p>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <aside class="glass profile-card" id="profileCard"></aside>
+            <input type="file" id="avatarInput" accept="image/*" hidden />
+
+            <div class="stack">
+              <!-- Personal information -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Personal Information</h3>
+                    <p>Data dirimu di Saku-in.</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" id="editProfile">
+                    <i data-lucide="pencil"></i>Edit Profile
+                  </button>
+                </div>
+                <form id="personalForm" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="pName">Full Name</label
+                      ><input
+                        id="pName"
+                        name="name"
+                        maxlength="50"
+                        autocomplete="name"
+                      /><small class="field-error"></small>
+                    </div>
+                    <div class="field">
+                      <label for="pEmail">Email</label
+                      ><input
+                        id="pEmail"
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                      /><small class="field-error"></small>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="pPhone">Phone Number</label
+                      ><input
+                        id="pPhone"
+                        type="tel"
+                        name="phone"
+                        placeholder="08xx-xxxx-xxxx"
+                        autocomplete="tel"
+                      /><small class="field-error"></small>
+                    </div>
+                    <div class="field">
+                      <label for="pDob">Date of Birth</label
+                      ><input id="pDob" type="date" name="dob" /><small
+                        class="field-error"
+                      ></small>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      class="btn btn-ghost"
+                      id="cancelEdit"
+                      hidden
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn btn-primary"
+                      id="saveProfile"
+                      hidden
+                    >
+                      <i data-lucide="save"></i>Save Changes
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Financial preferences -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Financial Preferences</h3>
+                    <p>Digunakan untuk form transaksi & insight otomatis.</p>
+                  </div>
+                </div>
+                <form id="prefsForm" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="prCurrency">Default Currency</label
+                      ><select id="prCurrency" name="currency"></select>
+                    </div>
+                    <div class="field">
+                      <label for="prPayment">Default Payment Method</label
+                      ><select
+                        id="prPayment"
+                        name="defaultPaymentMethod"
+                      ></select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="prIncome">Monthly Income Target</label>
+                      <div class="input-wrap has-prefix">
+                        <span class="prefix">Rp</span
+                        ><input
+                          id="prIncome"
+                          name="monthlyIncomeTarget"
+                          placeholder="0"
+                        />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="prSavings">Monthly Savings Target</label>
+                      <div class="input-wrap has-prefix">
+                        <span class="prefix">Rp</span
+                        ><input
+                          id="prSavings"
+                          name="monthlySavingsTarget"
+                          placeholder="0"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                      <i data-lucide="save"></i>Save Preferences
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="card">
+                <div class="card-header" style="margin-bottom: 0">
+                  <div>
+                    <h3>Security</h3>
+                    <p>
+                      Ubah password dan atur preferensi akun lainnya di
+                      Settings.
+                    </p>
+                  </div>
+                  <a href="settings.html#account" class="btn btn-ghost btn-sm"
+                    ><i data-lucide="shield"></i>Account Settings</a
+                  >
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=4"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/profile.js?v=3"></script>
+    <script>
+      if (Layout.init("profile")) Profile.init();
+    </script>
+  </body>
+</html>

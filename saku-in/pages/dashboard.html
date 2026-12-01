@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+     [DASHBOARD_HTML: OVERVIEW] Saku-in — Dashboard Page
+     Halaman utama setelah login: sapaan user, kartu ringkasan keuangan,
+     grafik Cash Flow Overview (7d, 30d, 3m, 1y), Expense Breakdown (donut),
+     Recent Transactions (5 terbaru), Budget Progress, dan Financial Goals.
+     ========================================================== -->
+  <head>
+    <!-- [DASHBOARD_HTML: HEAD_META] Metadata halaman, favicon & boot guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+
+    <!-- [DASHBOARD_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama/responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [DASHBOARD_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <div class="app">
+      <!-- [DASHBOARD_HTML: SIDEBAR] Wadah sidebar navigasi & overlay mobile -->
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <!-- [DASHBOARD_HTML: TOPBAR] Header navigasi atas -->
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <!-- [DASHBOARD_HTML: PAGE_HEADER] Sapaan pengguna, tombol View Reports & Add Transaction -->
+          <div class="page-header">
+            <div>
+              <span class="eyebrow" id="greetingPart">Halo</span>
+              <h1 id="greeting">Selamat datang kembali!</h1>
+              <p>Pantau kondisi keuanganmu hari ini.</p>
+            </div>
+            <div class="page-actions">
+              <a href="analytics.html" class="btn btn-ghost"
+                ><i data-lucide="file-bar-chart"></i>View Reports</a
+              >
+              <button class="btn btn-primary" data-action="add-tx">
+                <i data-lucide="plus"></i>Add Transaction
+              </button>
+            </div>
+          </div>
+
+          <!-- [DASHBOARD_HTML: STAT_CARDS] Grid kartu statistik ringkasan keuangan dinamis -->
+          <section
+            class="stats-grid"
+            id="statCards"
+            aria-label="Ringkasan keuangan"
+          ></section>
+
+          <!-- [DASHBOARD_HTML: DASH_GRID] Grid utama widget dashboard -->
+          <section class="dash-grid">
+            <!-- [DASHBOARD_HTML: CASHFLOW] Grafik Cash Flow Overview (filter 7d, 30d, 3m, 1y) & total -->
+            <article class="card span-2">
+              <div class="card-header">
+                <div>
+                  <h3>Cash Flow Overview</h3>
+                  <p>Income vs Expense</p>
+                </div>
+                <div class="pill-tabs" id="cashflowFilter" role="tablist">
+                  <button data-range="7d">7 Hari</button>
+                  <button data-range="30d" class="active">30 Hari</button>
+                  <button data-range="3m">3 Bulan</button>
+                  <button data-range="1y">1 Tahun</button>
+                </div>
+              </div>
+              <div class="legend-row" id="cashflowTotals"></div>
+              <div class="chart-box">
+                <canvas
+                  id="cashflowChart"
+                  aria-label="Grafik cash flow"
+                ></canvas>
+              </div>
+            </article>
+
+            <!-- [DASHBOARD_HTML: EXPENSE_BREAKDOWN] Grafik donut pengeluaran per kategori & legenda -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Expense Breakdown</h3>
+                  <p id="breakdownPeriod">Bulan ini</p>
+                </div>
+                <a href="analytics.html" class="card-link"
+                  >Detail<i data-lucide="arrow-up-right"></i
+                ></a>
+              </div>
+              <div class="donut-box" id="donutBox">
+                <canvas
+                  id="expenseDonut"
+                  aria-label="Grafik pengeluaran per kategori"
+                ></canvas>
+                <div class="donut-center" id="donutCenter"></div>
+              </div>
+              <ul class="legend-list" id="donutLegend"></ul>
+            </article>
+
+            <!-- [DASHBOARD_HTML: RECENT_TX] Daftar 5 transaksi terbaru -->
+            <article class="card span-2">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Transactions</h3>
+                  <p>5 transaksi terbaru</p>
+                </div>
+                <a href="transactions.html" class="card-link"
+                  >View all<i data-lucide="arrow-right"></i
+                ></a>
+              </div>
+              <div id="recentTx"></div>
+            </article>
+
+            <!-- [DASHBOARD_HTML: BUDGET_PROGRESS] Ringkasan progres budget bulan ini -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Budget Progress</h3>
+                  <p>Bulan ini</p>
+                </div>
+                <a href="budget-goals.html" class="card-link"
+                  >Manage<i data-lucide="arrow-right"></i
+                ></a>
+              </div>
+              <div id="budgetProgress"></div>
+            </article>
+
+            <!-- [DASHBOARD_HTML: GOALS] Grid progres tujuan keuangan / tabungan -->
+            <article class="card span-3">
+              <div class="card-header">
+                <div>
+                  <h3>Saving</h3>
+                  <p>Progres tujuan keuanganmu</p>
+                </div>
+                <a href="budget-goals.html#goals" class="card-link"
+                  >Manage<i data-lucide="arrow-right"></i
+                ></a>
+              </div>
+              <div class="goals-grid" id="goalsList"></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- [DASHBOARD_HTML: SCRIPTS] Chart.js, Lucide Icons, modul JS Saku-in & inisialisasi Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=3"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/dashboard.js?v=3"></script>
+    <script>
+      if (Layout.init("dashboard")) Dashboard.init();
+    </script>
+  </body>
+</html>

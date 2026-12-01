@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+     [ANALYTICS_HTML: OVERVIEW] Saku-in — Analytics & Reports Page
+     Halaman analitik & laporan keuangan: filter periode (week, month, 3m, year, custom),
+     kartu KPI, 4 grafik (Income vs Expense, Expense by Category, Monthly Spending Trend,
+     Savings Trend), insight otomatis, export CSV, dan print report.
+     ========================================================== -->
+  <head>
+    <!-- [ANALYTICS_HTML: HEAD_META] Metadata halaman, favicon & boot guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics &amp; Reports | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+
+    <!-- [ANALYTICS_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama/responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [ANALYTICS_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <div class="app">
+      <!-- [ANALYTICS_HTML: SIDEBAR] Wadah sidebar navigasi & overlay mobile -->
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <!-- [ANALYTICS_HTML: TOPBAR] Header navigasi atas -->
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <!-- [ANALYTICS_HTML: PAGE_HEADER] Judul halaman & tombol aksi Export CSV / Print Report -->
+          <div class="page-header">
+            <div>
+              <h1>Analytics &amp; Reports</h1>
+              <p>Ringkasan pemasukan, pengeluaran, dan tabungan per periode.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="exportCsv">
+                <i data-lucide="download"></i>Export CSV
+              </button>
+              <button class="btn btn-primary" id="printBtn">
+                <i data-lucide="printer"></i>Print Report
+              </button>
+            </div>
+          </div>
+
+          <!-- [ANALYTICS_HTML: PERIOD_FILTER] Tab periode (week, month, 3m, year, custom) & input rentang tanggal -->
+          <section class="glass toolbar-card">
+            <div class="pill-tabs" id="periodTabs" role="tablist">
+              <button data-period="week">This Week</button>
+              <button data-period="month" class="active">This Month</button>
+              <button data-period="3m">Last 3 Months</button>
+              <button data-period="year">This Year</button>
+              <button data-period="custom">
+                <i
+                  data-lucide="calendar-range"
+                  style="width: 14px; height: 14px; vertical-align: -2px"
+                ></i>
+                Custom Date
+              </button>
+            </div>
+            <span class="period-info"
+              ><i data-lucide="calendar"></i><span id="periodLabel"></span
+            ></span>
+            <div class="custom-inline" id="customRange" hidden>
+              <div class="field">
+                <label for="cFrom">From</label><input type="date" id="cFrom" />
+              </div>
+              <div class="field">
+                <label for="cTo">To</label><input type="date" id="cTo" />
+              </div>
+              <button class="btn btn-primary" id="applyCustom">
+                <i data-lucide="check"></i>Apply
+              </button>
+            </div>
+          </section>
+
+          <!-- [ANALYTICS_HTML: KPI_CARDS] Wadah kartu ringkasan KPI dinamis -->
+          <section class="stats-grid" id="kpiCards"></section>
+
+          <!-- [ANALYTICS_HTML: CHARTS_GRID] 4 grafik analitik + tabel rincian per kategori -->
+          <section class="an-grid">
+            <!-- [ANALYTICS_HTML: CHART_INCOME_EXPENSE] Grafik perbandingan pemasukan vs pengeluaran -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Income vs Expense</h3>
+                  <p>Perbandingan pemasukan & pengeluaran</p>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="anIncomeExpense"></canvas>
+              </div>
+            </article>
+
+            <!-- [ANALYTICS_HTML: CHART_CATEGORY] Grafik & tabel pengeluaran per kategori -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Expense by Category</h3>
+                  <p>Distribusi pengeluaran pada periode ini</p>
+                </div>
+              </div>
+              <div class="chart-box" id="catChartBox">
+                <canvas id="anCategory"></canvas>
+              </div>
+              <div id="catTable"></div>
+            </article>
+
+            <!-- [ANALYTICS_HTML: CHART_MONTHLY] Grafik tren pengeluaran bulanan -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Monthly Spending Trend</h3>
+                  <p>Tren pengeluaran per bulan</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="anMonthly"></canvas></div>
+            </article>
+
+            <!-- [ANALYTICS_HTML: CHART_SAVINGS] Grafik tren tabungan bulanan & akumulasi -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Savings Trend</h3>
+                  <p>Tabungan bulanan & akumulasi</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="anSavings"></canvas></div>
+            </article>
+          </section>
+
+          <!-- [ANALYTICS_HTML: INSIGHTS] Daftar insight keuangan otomatis -->
+          <section class="card" style="margin-bottom: var(--gap)">
+            <div class="card-header">
+              <div>
+                <h3>Financial Insights</h3>
+                <p>Insight otomatis berdasarkan data transaksimu</p>
+              </div>
+              <i data-lucide="lightbulb" style="color: var(--accent)"></i>
+            </div>
+            <ul class="insights" id="insights"></ul>
+          </section>
+
+          <!-- [ANALYTICS_HTML: REPORT_CARD] Kartu ringkasan ekspor CSV & cetak laporan -->
+          <section class="card report-card">
+            <div class="rc-info">
+              <span class="rc-icon"><i data-lucide="file-text"></i></span>
+              <div>
+                <h3>Financial Report</h3>
+                <p>
+                  Berisi user, periode, total income, expense, savings, expense
+                  breakdown, dan ringkasan transaksi.
+                </p>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button
+                class="btn btn-ghost"
+                onclick="document.getElementById('exportCsv').click()"
+              >
+                <i data-lucide="download"></i>Export CSV
+              </button>
+              <button
+                class="btn btn-primary"
+                onclick="document.getElementById('printBtn').click()"
+              >
+                <i data-lucide="printer"></i>Print Report
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- [ANALYTICS_HTML: PRINT_CONTAINER] Kontainer khusus laporan saat mode cetak (window.print) -->
+    <div id="printReport"></div>
+
+    <!-- [ANALYTICS_HTML: SCRIPTS] Library Chart.js, Lucide Icons, modul JS Saku-in & inisialisasi halaman -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=3"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/analytics.js?v=3"></script>
+    <script>
+      if (Layout.init("analytics")) Analytics.init();
+    </script>
+  </body>
+</html>

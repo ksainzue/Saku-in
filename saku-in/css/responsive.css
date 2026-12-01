@@ -1,0 +1,572 @@
+/* ==========================================================
+   [RESP_CSS: OVERVIEW] Saku-in — Responsive Layout & Print Styles
+   Mengatur penyesuaian tampilan lintas ukuran layar serta format cetak laporan:
+   - Desktop >= 1200px
+   - Tablet 768px - 1199px (mini sidebar & grid 2 kolom)
+   - Mobile < 768px (sidebar drawer, tabel jadi kartu, modal jadi bottom sheet)
+   - Print (Analytics -> Print Report)
+   ========================================================== */
+
+/* ==========================================================
+   [RESP_CSS: DESKTOP_1280] Penyesuaian filter pada layar <= 1280px
+   ========================================================== */
+@media (max-width: 1280px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filters .field-search {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================
+   [RESP_CSS: TABLET_1199] Grid statistik, dashboard, profil & ringkasan budget
+   ========================================================== */
+@media (max-width: 1199px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid .span-2 {
+    grid-column: 1 / -1;
+  }
+  .profile-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .summary-strip .bs-progress {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================
+   [RESP_CSS: TABLET_991] Layout 1 kolom untuk analytics, profil, settings & tombol topbar
+   ========================================================== */
+@media (max-width: 991px) {
+  .an-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-card {
+    position: static;
+  }
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-nav {
+    position: sticky;
+    top: 92px;
+    z-index: 30;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .settings-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar-add span {
+    display: none;
+  } /* Sembunyikan teks tombol tambah di topbar, sisakan ikon */
+  .topbar-add {
+    width: 42px;
+    padding: 0;
+  }
+}
+
+/* ==========================================================
+   [RESP_CSS: MOBILE_767] Tampilan layar mobile (< 768px)
+   ========================================================== */
+@media (max-width: 767px) {
+  :root {
+    --gap: 14px;
+  }
+  body {
+    font-size: 14.5px;
+  }
+
+  /* [RESP_CSS: MOBILE_SIDEBAR] Ubah sidebar menjadi slide-over drawer + overlay gelap */
+  .sidebar {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 86vw);
+    border-radius: 0 22px 22px 0;
+    transform: translateX(-105%);
+    background: var(--glass-strong);
+    z-index: 120;
+  }
+  .sidebar.open {
+    transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar-toggle {
+    display: none;
+  }
+  .sidebar .sidebar-close {
+    display: inline-grid;
+  }
+  .nav-item {
+    padding: 13px 14px;
+  }
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: var(--overlay);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .sidebar-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body.drawer-open {
+    overflow: hidden;
+  }
+
+  /* [RESP_CSS: MOBILE_TOPBAR] Area konten utama tanpa margin sidebar & topbar ringkas */
+  .main,
+  body.sb-mini .main {
+    margin-left: 0;
+    padding: 10px 12px 32px;
+  }
+  .topbar {
+    top: 10px;
+    padding: 8px 10px;
+    border-radius: 16px;
+  }
+  .topbar .hamburger {
+    display: inline-grid;
+  }
+  .crumb {
+    display: none;
+  }
+  .today {
+    font-size: 0.82rem;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .topbar-user {
+    display: none;
+  }
+  .content {
+    padding-top: 16px;
+  }
+
+  /* [RESP_CSS: MOBILE_CARDS] Header halaman, kartu statistik, grafik, tab & form 1 kolom */
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .page-actions {
+    width: 100%;
+  }
+  .page-actions .btn {
+    flex: 1;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 22px;
+  }
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat-card {
+    padding: 16px;
+  }
+  .stat-top {
+    margin-bottom: 12px;
+  }
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chart-box {
+    height: 240px;
+  }
+  .pill-tabs {
+    width: 100%;
+  }
+  .pill-tabs button {
+    flex: 1;
+    padding: 8px 6px;
+  }
+  .goals-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* [RESP_CSS: MOBILE_FILTERS] Grid filter 2 kolom & summary pill */
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters .field-search {
+    grid-column: 1 / -1;
+  }
+  .filters .reset-wrap {
+    grid-column: 1 / -1;
+  }
+  .sum-pill {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+  }
+
+  /* [RESP_CSS: MOBILE_TABLE] Ubah baris tabel transaksi menjadi kartu mobile */
+  .table-wrap {
+    margin: 0;
+    overflow: visible;
+  }
+  .tx-table thead {
+    display: none;
+  }
+  .tx-table,
+  .tx-table tbody {
+    display: block;
+  }
+  .tx-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "desc amount" "desc type" "action action";
+    gap: 6px 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    background: var(--glass-soft);
+    border: 1px solid var(--line);
+  }
+  .tx-table td {
+    padding: 0;
+    border: 0;
+  }
+  .tx-table .td-date,
+  .tx-table .td-cat,
+  .tx-table .td-pm {
+    display: none;
+  }
+  .tx-table .td-desc {
+    grid-area: desc;
+  }
+  .tx-table .td-amount {
+    grid-area: amount;
+  }
+  .tx-table .td-type {
+    grid-area: type;
+    text-align: right;
+  }
+  .tx-table .td-action {
+    grid-area: action;
+    text-align: right !important;
+    padding-top: 10px;
+    margin-top: 4px;
+    border-top: 1px dashed var(--line);
+  }
+  .desc-cell {
+    min-width: 0;
+  }
+  .desc-cell small {
+    max-width: 100%;
+  }
+  .mobile-meta {
+    display: block;
+    white-space: normal !important;
+  }
+  .row-actions .icon-btn.sm {
+    width: 40px;
+    height: 40px;
+  }
+  .pager {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  /* [RESP_CSS: MOBILE_BUDGET_GOALS] Kartu budget & goals 1 kolom */
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary-strip {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+  }
+  .bc-amounts {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .bc-amounts strong {
+    font-size: 0.78rem;
+  }
+  .section-head .btn {
+    width: 100%;
+  }
+
+  /* [RESP_CSS: MOBILE_SETTINGS] Baris pengaturan & pilihan tema vertikal */
+  .setting-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .setting-row.inline {
+    flex-direction: row;
+    align-items: center;
+  }
+  .setting-row select {
+    width: 100%;
+  }
+  .setting-row .btn {
+    width: 100%;
+  }
+  .sub-toggles {
+    padding-left: 0;
+  }
+  .theme-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .theme-preview {
+    width: 110px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  /* [RESP_CSS: MOBILE_MODAL] Ubah modal dialog menjadi bottom sheet di bagian bawah layar */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal,
+  .modal-sm,
+  .modal-lg {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 22px 26px 0 0;
+    transform: translateY(100%);
+  }
+  .modal-header {
+    padding: 18px 18px 12px;
+  }
+  .modal-header::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 4px;
+    background: var(--line-strong);
+  }
+  .modal-body {
+    padding: 4px 18px 8px;
+  }
+  .modal-footer {
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+  .modal-footer .btn {
+    flex: 1;
+  }
+  .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .field select {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  /* [RESP_CSS: MOBILE_NOTIF_TOAST] Panel notifikasi & toast full-width di mobile */
+  .notif-wrap {
+    position: static;
+  }
+  .notif-panel {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: 72px;
+    width: auto;
+  }
+
+  #toast-root {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+  .toast {
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* ==========================================================
+   [RESP_CSS: MOBILE_380] Penyesuaian layar sangat kecil (<= 380px)
+   ========================================================== */
+@media (max-width: 380px) {
+  .summary-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bc-amounts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .today {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   [RESP_CSS: PRINT] Gaya cetak laporan (Analytics -> Print Report)
+   Tips ubah warna cetak: ganti kode hex pada .pr-head, .pos, .neg, dan #printReport th.
+   ========================================================== */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #0f1f4b !important;
+    font-size: 11pt;
+  }
+  body > *:not(#printReport) {
+    display: none !important;
+  }
+  #printReport {
+    display: block !important;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: #0f1f4b;
+  }
+  #printReport * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* [RESP_CSS: PRINT_HEADER] Header laporan cetak & garis aksen bawah (#1e3a8a) */
+  .pr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .pr-brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .pr-logo {
+    width: 46px;
+    height: 46px;
+    display: block;
+  }
+  .pr-logo svg {
+    width: 100%;
+    height: 100%;
+  }
+  .pr-brand h1 {
+    font-size: 20pt;
+  }
+  .pr-brand p,
+  .pr-meta p {
+    font-size: 9pt;
+    color: #64748b;
+  }
+  .pr-meta {
+    text-align: right;
+  }
+  .pr-meta h2 {
+    font-size: 15pt;
+  }
+
+  /* [RESP_CSS: PRINT_SUMMARY] Kotak info akun & ringkasan 4 kartu angka */
+  .pr-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pr-info div,
+  .pr-summary div {
+    border: 1px solid #dbe3f4;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+  .pr-info span,
+  .pr-summary span {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .pr-info small {
+    color: #64748b;
+  }
+  .pr-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .pr-summary strong {
+    font-size: 13pt;
+  }
+
+  /* [RESP_CSS: PRINT_TABLE] Tabel rincian transaksi cetak & warna nominal (.pos hijau, .neg merah) */
+  #printReport h3 {
+    font-size: 12pt;
+    margin: 18px 0 8px;
+  }
+  #printReport table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  #printReport th {
+    background: #eef2fb;
+    text-align: left;
+    padding: 7px 8px;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  #printReport td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e5eaf5;
+  }
+  #printReport tr {
+    page-break-inside: avoid;
+  }
+  #printReport .r {
+    text-align: right;
+  }
+  #printReport .pos {
+    color: #059669;
+  } /* Warna pemasukan di laporan cetak */
+  #printReport .neg {
+    color: #dc2626;
+  } /* Warna pengeluaran di laporan cetak */
+  .pr-foot {
+    margin-top: 24px;
+    font-size: 8pt;
+    color: #94a3b8;
+    text-align: center;
+  }
+}

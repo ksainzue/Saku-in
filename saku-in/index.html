@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+     [INDEX_HTML: OVERVIEW] Saku-in — Entry Point / Root Redirect Page
+     Halaman pintu masuk utama aplikasi: mengecek status sesi `sakuin_session`
+     di sessionStorage/localStorage dan langsung mengarahkan ke `pages/dashboard.html`
+     (jika sudah login) atau `login.html` (jika belum login).
+     ========================================================== -->
+  <head>
+    <!-- [INDEX_HTML: HEAD_META] Metadata halaman, judul & favicon -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saku-in | Atur Uangmu, Atur Masa Depanmu.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- [INDEX_HTML: REDIRECT_GUARD] Cek sesi login lokal & redirect otomatis ke dashboard atau login -->
+    <script>
+      (function () {
+        var logged = false;
+        try {
+          logged = !!(
+            sessionStorage.getItem("sakuin_session") ||
+            localStorage.getItem("sakuin_session")
+          );
+        } catch (e) {}
+        location.replace(logged ? "pages/dashboard.html" : "login.html");
+      })();
+    </script>
+
+    <!-- [INDEX_HTML: FALLBACK_STYLE] Tampilan fallback saat JS nonaktif atau proses redirect berlangsung -->
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, sans-serif;
+        background: #0a1433;
+        color: #e9eeff;
+      }
+      a {
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- [INDEX_HTML: NOSCRIPT] Pesan & tautan manual jika JavaScript dinonaktifkan di browser -->
+    <noscript
+      >Saku-in membutuhkan JavaScript.
+      <a href="login.html">Buka halaman Login</a>.</noscript
+    >
+  </body>
+</html>

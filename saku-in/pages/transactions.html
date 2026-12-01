@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+    <div class="app">
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <h1>Transactions</h1>
+              <p>Kelola seluruh pemasukan dan pengeluaranmu.</p>
+            </div>
+            <div class="page-actions">
+              <button
+                class="btn btn-ghost"
+                data-action="add-tx"
+                data-type="income"
+              >
+                <i data-lucide="arrow-down-left"></i>Add Income
+              </button>
+              <button class="btn btn-primary" data-action="add-tx">
+                <i data-lucide="plus"></i>Add Transaction
+              </button>
+            </div>
+          </div>
+
+          <section class="card">
+            <div class="filters">
+              <div class="field field-search">
+                <label for="fSearch">Search</label>
+                <div class="input-wrap has-icon">
+                  <i data-lucide="search" class="lead"></i>
+                  <input
+                    id="fSearch"
+                    type="search"
+                    placeholder="Cari deskripsi, kategori, catatan..."
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="fCategory">Category</label>
+                <select id="fCategory"></select>
+              </div>
+              <div class="field">
+                <label for="fType">Type</label>
+                <select id="fType">
+                  <option value="all">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fDate">Date</label>
+                <select id="fDate">
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="month">This Month</option>
+                  <option value="lastmonth">Last Month</option>
+                  <option value="year">This Year</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fSort">Sort</label>
+                <select id="fSort">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="high">Amount: High → Low</option>
+                  <option value="low">Amount: Low → High</option>
+                  <option value="az">Description A-Z</option>
+                </select>
+              </div>
+              <div class="reset-wrap">
+                <button class="btn btn-outline" id="fReset" hidden>
+                  <i data-lucide="rotate-ccw"></i>Reset
+                </button>
+              </div>
+            </div>
+            <div class="custom-range" id="fCustom" hidden>
+              <div class="field">
+                <label for="fFrom">From</label><input type="date" id="fFrom" />
+              </div>
+              <div class="field">
+                <label for="fTo">To</label><input type="date" id="fTo" />
+              </div>
+            </div>
+
+            <div class="tx-summary" id="txSummary"></div>
+
+            <div class="table-wrap" id="txTable"></div>
+            <div class="pager" id="txPager"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=3"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/transactions.js?v=3"></script>
+    <script>
+      if (Layout.init("transactions")) Transactions.init();
+    </script>
+  </body>
+</html>

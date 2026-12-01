@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+       [LOGIN_HTML: OVERVIEW] Saku-in — Login Page
+       Halaman masuk pengguna: panel showcase kiri (branding, keunggulan fitur,
+       catatan keamanan) & kartu form login kanan (#loginForm) dengan input email,
+       password + toggle mata, checkbox Remember Me, link Forgot Password,
+       dan link ke halaman Create Account (register.html).
+       ========================================================== -->
+  <head>
+    <!-- [LOGIN_HTML: HEAD_META] Metadata halaman, deskripsi, favicon & boot public guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Saku-in: Atur Uangmu, Atur Masa Depanmu."
+    />
+    <title>Login | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+    <script src="js/boot.js?v=3" data-guard="public" data-root="./"></script>
+
+    <!-- [LOGIN_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama, auth & responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/auth.css?v=3" />
+    <link rel="stylesheet" href="css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [LOGIN_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <!-- [LOGIN_HTML: THEME_BTN] Tombol ganti tema gelap/terang (#authTheme) di pojok kanan atas -->
+    <button
+      class="icon-btn auth-theme"
+      id="authTheme"
+      aria-label="Ganti tema"
+    ></button>
+
+    <main class="auth-page">
+      <div class="auth-shell">
+        <!-- [LOGIN_HTML: SHOWCASE] Panel showcase sisi kiri (logo, tagline, daftar fitur & catatan privasi) -->
+        <section class="auth-showcase" aria-hidden="true">
+          <div class="auth-brand">
+            <span class="brand-logo" data-logo></span><span>Saku-in</span>
+          </div>
+          <div class="showcase-copy">
+            <h2>Atur Uangmu,<br /><em>Atur Masa Depanmu.</em></h2>
+            <p>
+              Catat pemasukan dan pengeluaran, pantau budget, dan capai tujuan
+              finansialmu dalam satu tempat.
+            </p>
+          </div>
+          <ul class="showcase-points">
+            <li>
+              <span class="sp-ic"><i data-lucide="wallet"></i></span>
+              <div>
+                <strong>Catat tiap transaksi</strong
+                ><small
+                  >Pemasukan dan pengeluaran per kategori, lengkap dengan metode
+                  bayar.</small
+                >
+              </div>
+            </li>
+            <li>
+              <span class="sp-ic"><i data-lucide="bell-ring"></i></span>
+              <div>
+                <strong>Budget yang mengingatkan</strong
+                ><small
+                  >Notifikasi saat pemakaian budget mencapai 70%, 90%, dan
+                  100%.</small
+                >
+              </div>
+            </li>
+            <li>
+              <span class="sp-ic"><i data-lucide="target"></i></span>
+              <div>
+                <strong>Goal tabungan terukur</strong
+                ><small
+                  >Pantau progres dan sisa hari menuju setiap target.</small
+                >
+              </div>
+            </li>
+          </ul>
+          <p class="showcase-foot">
+            <i data-lucide="shield-check"></i>Data tersimpan di browser kamu,
+            tidak dikirim ke server.
+          </p>
+        </section>
+
+        <!-- [LOGIN_HTML: LOGIN_FORM] Kartu form login (#loginForm), alert error, input & link registrasi -->
+        <section class="auth-card glass">
+          <div class="auth-brand mobile-brand">
+            <span class="brand-logo" data-logo></span><span>Saku-in</span>
+          </div>
+          <h1>Welcome Back</h1>
+          <p class="auth-sub">Login untuk melanjutkan ke akunmu.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-alert error" role="alert" hidden></div>
+            <div class="field">
+              <label for="email">Email</label>
+              <div class="input-wrap has-icon">
+                <i data-lucide="mail" class="lead"></i>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                />
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap has-icon has-suffix">
+                <i data-lucide="lock" class="lead"></i>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Masukkan password"
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="icon-btn sm suffix-btn toggle-pass"
+                  aria-label="Tampilkan password"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="auth-row">
+              <label class="check"
+                ><input type="checkbox" name="remember" /><span
+                  >Remember Me</span
+                ></label
+              >
+              <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <i data-lucide="log-in"></i>Login
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Don't have an account? <a href="register.html">Create Account</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- [LOGIN_HTML: SCRIPTS] Lucide Icons, modul JS Saku-in & inisialisasi Auth.initLogin() -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="js/utils.js?v=3"></script>
+    <script src="js/storage.js?v=3"></script>
+    <script src="js/ui.js?v=3"></script>
+    <script src="js/auth.js?v=3"></script>
+    <script src="js/backend-bridge.js?v=3"></script>
+    <script>
+      Auth.initLogin();
+    </script>
+  </body>
+</html>

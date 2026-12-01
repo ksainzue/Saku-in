@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+       [SETTINGS_HTML: OVERVIEW] Saku-in — Settings Page
+       Halaman pengaturan aplikasi: navigasi bagian (Account, Finance, Appearance,
+       Notifications, Data Management), ganti password, mata uang/kategori/metode
+       pembayaran default, tema light/dark, switch notifikasi, dan export/import/clear data.
+       ========================================================== -->
+  <head>
+    <!-- [SETTINGS_HTML: HEAD_META] Metadata halaman, favicon & boot guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+
+    <!-- [SETTINGS_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama/responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [SETTINGS_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <div class="app">
+      <!-- [SETTINGS_HTML: SIDEBAR] Wadah sidebar navigasi & overlay mobile -->
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <!-- [SETTINGS_HTML: TOPBAR] Header navigasi atas -->
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <!-- [SETTINGS_HTML: PAGE_HEADER] Judul halaman Settings -->
+          <div class="page-header">
+            <div>
+              <h1>Settings</h1>
+              <p>Sesuaikan Saku-in dengan kebutuhanmu.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <!-- [SETTINGS_HTML: NAV] Menu navigasi anchor ke bagian pengaturan -->
+            <nav class="glass settings-nav" aria-label="Bagian pengaturan">
+              <a href="#account" class="active"
+                ><i data-lucide="user-cog"></i>Account</a
+              >
+              <a href="#finance"><i data-lucide="coins"></i>Finance</a>
+              <a href="#appearance"><i data-lucide="palette"></i>Appearance</a>
+              <a href="#notifications"
+                ><i data-lucide="bell"></i>Notifications</a
+              >
+              <a href="#data"><i data-lucide="database"></i>Data Management</a>
+            </nav>
+
+            <div class="stack">
+              <!-- [SETTINGS_HTML: ACCOUNT] Link ke halaman Profile & tombol #changePassBtn -->
+              <section class="card settings-section" id="account">
+                <div class="card-header">
+                  <div>
+                    <h3><i data-lucide="user-cog"></i>Account Settings</h3>
+                    <p>Kelola profil dan keamanan akunmu.</p>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="user"></i></span>
+                    <div>
+                      <strong>Profile</strong
+                      ><small>Nama, email, nomor telepon, dan avatar.</small>
+                    </div>
+                  </div>
+                  <a href="profile.html" class="btn btn-ghost btn-sm"
+                    ><i data-lucide="external-link"></i>Open Profile</a
+                  >
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="lock"></i></span>
+                    <div>
+                      <strong>Change Password</strong
+                      ><small>Perbarui password akun secara berkala.</small>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" id="changePassBtn">
+                    <i data-lucide="key-round"></i>Change Password
+                  </button>
+                </div>
+              </section>
+
+              <!-- [SETTINGS_HTML: FINANCE] Pengaturan #setCurrency, #setCategory & #setPayment -->
+              <section class="card settings-section" id="finance">
+                <div class="card-header">
+                  <div>
+                    <h3><i data-lucide="coins"></i>Finance Settings</h3>
+                    <p>Nilai default saat menambah transaksi.</p>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="banknote"></i></span>
+                    <div>
+                      <strong>Currency</strong
+                      ><small>Format mata uang di seluruh aplikasi.</small>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <select id="setCurrency" aria-label="Currency"></select>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="tag"></i></span>
+                    <div>
+                      <strong>Default Category</strong
+                      ><small>Kategori expense yang terpilih otomatis.</small>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <select
+                      id="setCategory"
+                      aria-label="Default category"
+                    ></select>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"
+                      ><i data-lucide="credit-card"></i
+                    ></span>
+                    <div>
+                      <strong>Default Payment Method</strong
+                      ><small>Metode pembayaran yang terpilih otomatis.</small>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <select
+                      id="setPayment"
+                      aria-label="Default payment method"
+                    ></select>
+                  </div>
+                </div>
+              </section>
+
+              <!-- [SETTINGS_HTML: APPEARANCE] Pilihan radio tema light / dark -->
+              <section class="card settings-section" id="appearance">
+                <div class="card-header">
+                  <div>
+                    <h3><i data-lucide="palette"></i>Appearance</h3>
+                    <p>Pilih tema tampilan aplikasi.</p>
+                  </div>
+                </div>
+                <div class="theme-options" role="radiogroup">
+                  <label class="theme-opt"
+                    ><input type="radio" name="theme" value="light" />
+                    <span class="theme-card"
+                      ><span class="theme-preview tp-light"
+                        ><i class="tp-side"></i
+                        ><span class="tp-main"><i></i><i></i></span></span
+                      ><span class="theme-label"
+                        ><i data-lucide="sun"></i>Light Mode</span
+                      ></span
+                    ></label
+                  >
+                  <label class="theme-opt"
+                    ><input type="radio" name="theme" value="dark" />
+                    <span class="theme-card"
+                      ><span class="theme-preview tp-dark"
+                        ><i class="tp-side"></i
+                        ><span class="tp-main"><i></i><i></i></span></span
+                      ><span class="theme-label"
+                        ><i data-lucide="moon"></i>Dark Mode</span
+                      ></span
+                    ></label
+                  >
+                </div>
+              </section>
+
+              <!-- [SETTINGS_HTML: NOTIFICATIONS] Switch notifikasi (budget, goal, monthly, transaction) -->
+              <section class="card settings-section" id="notifications">
+                <div class="card-header">
+                  <div>
+                    <h3><i data-lucide="bell"></i>Notifications</h3>
+                    <p>Atur notifikasi yang muncul di ikon lonceng.</p>
+                  </div>
+                </div>
+                <div class="setting-row inline">
+                  <div class="sr-info">
+                    <span class="sr-icon"
+                      ><i data-lucide="alert-triangle"></i
+                    ></span>
+                    <div>
+                      <strong>Budget Alerts</strong
+                      ><small>Saat budget mencapai 70%, 90%, dan 100%.</small>
+                    </div>
+                  </div>
+                  <span class="switch"
+                    ><input
+                      type="checkbox"
+                      data-notif="budget"
+                      aria-label="Budget Alerts" /><span class="slider"></span
+                  ></span>
+                </div>
+                <div class="setting-row inline">
+                  <div class="sr-info">
+                    <span class="sr-icon"
+                      ><i data-lucide="piggy-bank"></i
+                    ></span>
+                    <div>
+                      <strong>Savings Reminders</strong
+                      ><small>Milestone progres &amp; deadline tabungan.</small>
+                    </div>
+                  </div>
+                  <span class="switch"
+                    ><input
+                      type="checkbox"
+                      data-notif="goal"
+                      aria-label="Savings Reminders" /><span
+                      class="slider"
+                    ></span
+                  ></span>
+                </div>
+                <div class="setting-row inline">
+                  <div class="sr-info">
+                    <span class="sr-icon"
+                      ><i data-lucide="bar-chart-3"></i
+                    ></span>
+                    <div>
+                      <strong>Monthly Reports</strong
+                      ><small
+                        >Perbandingan pengeluaran dengan bulan lalu.</small
+                      >
+                    </div>
+                  </div>
+                  <span class="switch"
+                    ><input
+                      type="checkbox"
+                      data-notif="monthly"
+                      aria-label="Monthly Reports" /><span class="slider"></span
+                  ></span>
+                </div>
+                <div class="setting-row inline">
+                  <div class="sr-info">
+                    <span class="sr-icon"
+                      ><i data-lucide="arrow-left-right"></i
+                    ></span>
+                    <div>
+                      <strong>Transaction Notifications</strong
+                      ><small
+                        >Notifikasi setiap transaksi baru ditambahkan.</small
+                      >
+                    </div>
+                  </div>
+                  <span class="switch"
+                    ><input
+                      type="checkbox"
+                      data-notif="transaction"
+                      aria-label="Transaction Notifications" /><span
+                      class="slider"
+                    ></span
+                  ></span>
+                </div>
+              </section>
+
+              <!-- [SETTINGS_HTML: DATA] Export JSON (#exportData), Import JSON (#importData / #importFile) & Clear All Data (#clearData) -->
+              <section class="card settings-section danger-zone" id="data">
+                <div class="card-header">
+                  <div>
+                    <h3><i data-lucide="database"></i>Data Management</h3>
+                    <p>Backup, pulihkan, atau hapus datamu.</p>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="download"></i></span>
+                    <div>
+                      <strong>Export Data</strong
+                      ><small>Unduh semua data sebagai file JSON.</small>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" id="exportData">
+                    <i data-lucide="download"></i>Export Data
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon"><i data-lucide="upload"></i></span>
+                    <div>
+                      <strong>Import Data</strong
+                      ><small>Pulihkan dari file backup JSON Saku-in.</small>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" id="importData">
+                    <i data-lucide="upload"></i>Import Data
+                  </button>
+                  <input
+                    type="file"
+                    id="importFile"
+                    accept="application/json,.json"
+                    hidden
+                  />
+                </div>
+                <div class="setting-row">
+                  <div class="sr-info">
+                    <span class="sr-icon" style="color: var(--danger)"
+                      ><i data-lucide="trash-2"></i
+                    ></span>
+                    <div>
+                      <strong>Clear All Data</strong
+                      ><small
+                        >Hapus semua transaksi, budget, dan savings.</small
+                      >
+                    </div>
+                  </div>
+                  <button class="btn btn-danger-soft btn-sm" id="clearData">
+                    <i data-lucide="trash-2"></i>Clear All Data
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- [SETTINGS_HTML: SCRIPTS] Lucide Icons, modul JS Saku-in & inisialisasi Settings.init() -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=3"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/settings.js?v=4"></script>
+    <script>
+      if (Layout.init("settings")) Settings.init();
+    </script>
+  </body>
+</html>

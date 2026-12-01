@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+       [BUDGET_HTML: OVERVIEW] Saku-in — Budget & Savings Page
+       Halaman pengelolaan anggaran bulanan (Monthly Budget) dan target tabungan
+       (Savings / Goals), dilengkapi strip ringkasan & daftar kartu dinamis.
+       ========================================================== -->
+  <head>
+    <!-- [BUDGET_HTML: HEAD_META] Metadata halaman, favicon & boot guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget &amp; Savings | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+    <script
+      src="../js/boot.js?v=3"
+      data-guard="private"
+      data-root="../"
+    ></script>
+
+    <!-- [BUDGET_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama/responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [BUDGET_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <div class="app">
+      <!-- [BUDGET_HTML: SIDEBAR] Wadah sidebar navigasi & overlay mobile -->
+      <aside class="sidebar glass" id="sidebar"></aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <!-- [BUDGET_HTML: TOPBAR] Header navigasi atas -->
+        <header class="topbar" id="topbar"></header>
+
+        <div class="content">
+          <!-- [BUDGET_HTML: PAGE_HEADER] Judul halaman & tombol pintas ke bagian Savings -->
+          <div class="page-header">
+            <div>
+              <h1>Budget &amp; Savings</h1>
+              <p>Kendalikan pengeluaran dan kelola kantong tabunganmu.</p>
+            </div>
+            <div class="page-actions">
+              <a href="#goals" class="btn btn-ghost"
+                ><i data-lucide="piggy-bank"></i>Jump to Savings</a
+              >
+            </div>
+          </div>
+
+          <!-- [BUDGET_HTML: BUDGET_SECTION] Bagian Monthly Budget: tombol Add Budget, ringkasan & kartu -->
+          <section id="budgetSection">
+            <div class="section-head">
+              <div>
+                <h2><i data-lucide="wallet"></i>Monthly Budget</h2>
+                <p>
+                  Progress otomatis dihitung dari transaksi pengeluaranmu. Di
+                  bawah 70% aman, 70-90% waspada, di atas 90% hampir habis.
+                </p>
+              </div>
+              <button class="btn btn-primary" id="addBudget">
+                <i data-lucide="plus"></i>Add Budget
+              </button>
+            </div>
+            <div class="summary-strip glass" id="budgetSummary"></div>
+            <div class="cards-grid" id="budgetList"></div>
+          </section>
+
+          <!-- [BUDGET_HTML: GOALS_SECTION] Bagian Savings: tombol Create Saving, ringkasan & kartu -->
+          <section id="goalsSection">
+            <div
+              class="section-head"
+              id="goals"
+              style="scroll-margin-top: 100px"
+            >
+              <div>
+                <h2><i data-lucide="piggy-bank"></i>Savings</h2>
+                <p>
+                  Tambahkan uang ke tabungan kapan saja untuk memperbarui
+                  progresnya.
+                </p>
+              </div>
+              <button class="btn btn-primary" id="addGoal">
+                <i data-lucide="plus"></i>Create Saving
+              </button>
+            </div>
+            <div class="summary-strip glass" id="goalSummary"></div>
+            <div class="cards-grid" id="goalList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- [BUDGET_HTML: SCRIPTS] Lucide Icons, modul JS Saku-in & inisialisasi Budget + Goals -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/utils.js?v=3"></script>
+    <script src="../js/storage.js?v=3"></script>
+    <script src="../js/ui.js?v=3"></script>
+    <script src="../js/finance.js?v=3"></script>
+    <script src="../js/auth.js?v=3"></script>
+    <script src="../js/backend-bridge.js?v=3"></script>
+    <script src="../js/layout.js?v=3"></script>
+    <script src="../js/transaction-form.js?v=3"></script>
+    <script src="../js/budget.js?v=3"></script>
+    <script src="../js/goals.js?v=3"></script>
+    <script>
+      if (Layout.init("budget")) {
+        Budget.init();
+        Goals.init();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+/* ==========================================================
+   [AUTH_CSS: OVERVIEW] Saku-in — Auth Pages Stylesheet
+   Mengatur tampilan halaman Register, Login, dan Forgot Password.
+   Terdiri dari 2 kolom: panel showcase kiri & kartu form kanan.
+   ========================================================== */
+
+/* [AUTH_CSS: LAYOUT] Wadah utama halaman auth (tengah vertikal-horizontal) & grid 2 kolom */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+.auth-shell {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr; /* Proporsi lebar panel kiri (showcase) vs kanan (form) */
+  gap: 28px;
+  align-items: stretch;
+  animation: pageIn .6s var(--ease) both;
+}
+
+/* ==========================================================
+   [AUTH_CSS: SHOWCASE] Panel promosi/branding sisi kiri
+   Tips ubah warna: ganti nilai `background: linear-gradient(...)` di bawah ini.
+   ========================================================== */
+.auth-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 40px 36px;
+  border-radius: 22px;
+  color: #fff;
+  /* Warna gradasi utama panel kiri (biru terang -> biru tua -> navy) */
+  background: linear-gradient(165deg, #2563eb 0%, #1e3a8a 52%, #0c1a45 100%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+}
+
+/* [AUTH_CSS: BRAND] Logo & nama brand Saku-in di bagian atas showcase */
+.auth-brand { display: flex; align-items: center; gap: 12px; color: inherit; }
+.auth-brand .brand-logo { width: 44px; height: 44px; }
+.auth-brand .brand-logo svg { width: 100%; height: 100%; border-radius: 12px; }
+.auth-brand span { font-size: 1.4rem; font-weight: 800; letter-spacing: -.03em; }
+
+/* [AUTH_CSS: SHOWCASE_COPY] Judul utama, highlight teks (em), dan paragraf deskripsi */
+.showcase-copy { margin-top: 48px; }
+.showcase-copy h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; max-width: 14ch; }
+.showcase-copy h2 em { font-style: normal; color: #bfdbfe; } /* Warna teks aksen di dalam heading */
+.showcase-copy p { margin-top: 16px; color: rgba(255, 255, 255, .8); max-width: 44ch; font-size: .98rem; line-height: 1.6; }
+
+/* [AUTH_CSS: SHOWCASE_POINTS] Daftar poin keunggulan + kotak ikon glassmorphism & footer */
+.showcase-points { list-style: none; margin: auto 0 0; padding: 36px 0 0; display: flex; flex-direction: column; gap: 22px; }
+.showcase-points li { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; }
+.sp-ic {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.sp-ic .lucide { width: 19px; height: 19px; }
+.showcase-points strong { display: block; font-size: .98rem; font-weight: 700; }
+.showcase-points small { display: block; margin-top: 3px; font-size: .86rem; color: rgba(255, 255, 255, .72); line-height: 1.5; max-width: 40ch; }
+.showcase-foot { display: flex; align-items: center; gap: 8px; margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .82rem; color: rgba(255, 255, 255, .72); }
+.showcase-foot .lucide { width: 16px; height: 16px; }
+
+/* ==========================================================
+   [AUTH_CSS: FORM_CARD] Kartu form login/register di sisi kanan
+   ========================================================== */
+.auth-card {
+  padding: 44px 40px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-card .mobile-brand { display: none; margin-bottom: 26px; color: var(--text); }
+.auth-card h1 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.03em; }
+.auth-card .auth-sub { color: var(--text-3); margin: 8px 0 26px; }
+.auth-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -2px 0 20px; flex-wrap: wrap; }
+.auth-row a { font-size: .86rem; font-weight: 700; }
+.auth-switch { text-align: center; margin-top: 22px; font-size: .9rem; color: var(--text-3); }
+.auth-switch a { font-weight: 800; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-3); font-size: .78rem; font-weight: 600; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+
+/* [AUTH_CSS: DEMO_BOX] Kotak info akun demo di halaman login */
+.demo-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size: .82rem;
+  color: var(--text-2);
+}
+.demo-box .lucide { color: var(--accent); width: 20px; height: 20px; }
+.demo-box div { flex: 1; min-width: 0; }
+.demo-box code { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; font-weight: 700; color: var(--text); }
+
+/* [AUTH_CSS: CHECK_THEME] Margin checkbox & posisi tombol toggle dark/light mode pojok kanan atas */
+.auth-card .field.check-field { margin-bottom: 12px; }
+.check a { font-weight: 700; }
+.auth-theme { position: fixed; top: 18px; right: 18px; z-index: 10; }
+
+/* ==========================================================
+   [AUTH_CSS: PW_METER] Indikator kekuatan password (4 bar: s1 merah -> s4 hijau)
+   ========================================================== */
+.pw-meter { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.pw-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; flex: 1; }
+.pw-bars i { height: 5px; border-radius: 4px; background: var(--ring-track); transition: background .25s; }
+.pw-label { font-size: .74rem; font-weight: 700; color: var(--text-3); min-width: 80px; text-align: right; }
+.pw-meter.s1 .pw-bars i:nth-child(-n+1) { background: var(--danger); }  /* Lemah */
+.pw-meter.s2 .pw-bars i:nth-child(-n+2) { background: var(--warning); } /* Cukup */
+.pw-meter.s3 .pw-bars i:nth-child(-n+3) { background: #22c55e; }        /* Baik */
+.pw-meter.s4 .pw-bars i { background: var(--success); }                 /* Kuat / Sangat kuat */
+
+/* ==========================================================
+   [AUTH_CSS: FORGOT_SUCCESS] Tampilan status sukses kirim instruksi reset password
+   ========================================================== */
+.success-state { text-align: center; }
+.success-icon { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: var(--success-soft); color: var(--success); margin-bottom: 18px; animation: pop .5s var(--ease); }
+.success-icon .lucide { width: 34px; height: 34px; }
+.success-state h2 { font-size: 1.35rem; font-weight: 800; }
+.success-state p { color: var(--text-3); margin: 8px 0 20px; }
+.success-state .demo-note { text-align: left; margin-bottom: 18px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; margin-bottom: 22px; }
+.back-link .lucide { width: 16px; height: 16px; }
+
+/* ==========================================================
+   [AUTH_CSS: RESPONSIVE] Penyesuaian layar tablet (<= 991px) & HP (<= 560px)
+   ========================================================== */
+@media (max-width: 991px) {
+  .auth-shell { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .auth-showcase { display: none; }          /* Sembunyikan panel showcase kiri di tablet/HP */
+  .auth-card .mobile-brand { display: flex; } /* Tampilkan logo di atas form */
+}
+@media (max-width: 560px) {
+  .auth-page { padding: 16px 14px; align-items: flex-start; }
+  .auth-card { padding: 26px 20px; border-radius: 22px; }
+  .auth-card .auth-sub { margin-bottom: 20px; }
+  .auth-theme { top: 12px; right: 12px; }
+  .field input:not([type=checkbox]) { height: 50px; font-size: 16px; } /* Cegah auto-zoom iOS */
+}

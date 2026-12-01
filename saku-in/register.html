@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+  <!-- ==========================================================
+       [REGISTER_HTML: OVERVIEW] Saku-in — Register / Create Account Page
+       Halaman pendaftaran akun baru: panel showcase kiri, tombol ganti tema
+       (#authTheme), form registrasi (#registerForm) dengan input nama, email,
+       password + konfirmasi, meter kekuatan password (#pwMeter), modal
+       Terms & Conditions (#openTerms), serta link ke login.html.
+       ========================================================== -->
+  <head>
+    <!-- [REGISTER_HTML: HEAD_META] Metadata halaman, deskripsi, favicon & boot public guard/theme -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Buat akun Saku-in. Atur Uangmu, Atur Masa Depanmu."
+    />
+    <title>Create Account | Saku-in</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+    <script src="js/boot.js?v=4" data-guard="public" data-root="./"></script>
+
+    <!-- [REGISTER_HTML: HEAD_STYLES] Font Plus Jakarta Sans & stylesheet utama, auth & responsif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/auth.css?v=3" />
+    <link rel="stylesheet" href="css/responsive.css?v=3" />
+  </head>
+  <body>
+    <!-- [REGISTER_HTML: BG_DECOR] Dekorasi latar belakang gradien & blob -->
+    <div class="bg-decor">
+      <span class="blob b1"></span><span class="blob b2"></span
+      ><span class="blob b3"></span>
+    </div>
+
+    <!-- [REGISTER_HTML: THEME_BTN] Tombol ganti tema gelap/terang (#authTheme) di pojok kanan atas -->
+    <button
+      class="icon-btn auth-theme"
+      id="authTheme"
+      aria-label="Ganti tema"
+    ></button>
+
+    <main class="auth-page">
+      <div class="auth-shell">
+        <!-- [REGISTER_HTML: SHOWCASE] Panel showcase sisi kiri (logo, tagline, keunggulan fitur & info server) -->
+        <section class="auth-showcase" aria-hidden="true">
+          <div class="auth-brand">
+            <span class="brand-logo" data-logo></span><span>Saku-in</span>
+          </div>
+          <div class="showcase-copy">
+            <h2>Mulai perjalanan<br /><em>finansialmu hari ini.</em></h2>
+            <p>
+              Bergabung dengan Saku-in dan dapatkan gambaran jelas tentang ke
+              mana uangmu pergi setiap bulan.
+            </p>
+          </div>
+          <ul class="showcase-points">
+            <li>
+              <span class="sp-ic"><i data-lucide="wallet"></i></span>
+              <div>
+                <strong>Catat tiap transaksi</strong
+                ><small
+                  >Pemasukan dan pengeluaran per kategori, lengkap dengan metode
+                  bayar.</small
+                >
+              </div>
+            </li>
+            <li>
+              <span class="sp-ic"><i data-lucide="bell-ring"></i></span>
+              <div>
+                <strong>Budget yang mengingatkan</strong
+                ><small
+                  >Notifikasi saat pemakaian budget mencapai 70%, 90%, dan
+                  100%.</small
+                >
+              </div>
+            </li>
+            <li>
+              <span class="sp-ic"><i data-lucide="target"></i></span>
+              <div>
+                <strong>Goal tabungan terukur</strong
+                ><small
+                  >Pantau progres dan sisa hari menuju setiap target.</small
+                >
+              </div>
+            </li>
+          </ul>
+          <p class="showcase-foot">
+            <i data-lucide="shield-check"></i>Data tersimpan aman di server
+            Saku-in.
+          </p>
+        </section>
+
+        <!-- [REGISTER_HTML: REGISTER_FORM] Kartu form pendaftaran (#registerForm), meter password, terms & link login -->
+        <section class="auth-card glass">
+          <div class="auth-brand mobile-brand">
+            <span class="brand-logo" data-logo></span><span>Saku-in</span>
+          </div>
+          <h1>Create Your Account</h1>
+          <p class="auth-sub">Mulai kelola keuanganmu dengan lebih mudah.</p>
+
+          <form id="registerForm" novalidate>
+            <div class="form-alert error" role="alert" hidden></div>
+            <div class="field">
+              <label for="name">Full Name</label>
+              <div class="input-wrap has-icon">
+                <i data-lucide="user" class="lead"></i>
+                <input
+                  id="name"
+                  name="name"
+                  placeholder="Nama lengkap"
+                  autocomplete="name"
+                  maxlength="50"
+                />
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <div class="input-wrap has-icon">
+                <i data-lucide="mail" class="lead"></i>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                />
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="password">Password</label>
+                <div class="input-wrap has-icon has-suffix">
+                  <i data-lucide="lock" class="lead"></i>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Min. 8 karakter"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="icon-btn sm suffix-btn toggle-pass"
+                    aria-label="Tampilkan password"
+                  >
+                    <i data-lucide="eye"></i>
+                  </button>
+                </div>
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="confirm">Confirm Password</label>
+                <div class="input-wrap has-icon has-suffix">
+                  <i data-lucide="lock-keyhole" class="lead"></i>
+                  <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="Ulangi password"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="icon-btn sm suffix-btn toggle-pass"
+                    aria-label="Tampilkan password"
+                  >
+                    <i data-lucide="eye"></i>
+                  </button>
+                </div>
+                <small class="field-error"></small>
+              </div>
+            </div>
+
+            <!-- [REGISTER_HTML: PW_METER] Indikator visual kekuatan password -->
+            <div class="pw-meter" id="pwMeter" hidden>
+              <div class="pw-bars"><i></i><i></i><i></i><i></i></div>
+              <span class="pw-label"></span>
+            </div>
+
+            <!-- [REGISTER_HTML: TERMS] Checkbox persetujuan & link pembuka modal Terms & Conditions (#openTerms) -->
+            <div class="field check-field" style="margin-top: 16px">
+              <label class="check"
+                ><input type="checkbox" name="terms" /><span
+                  >I agree to the
+                  <a href="#" id="openTerms">Terms &amp; Conditions</a></span
+                ></label
+              >
+              <small class="field-error"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <i data-lucide="user-plus"></i>Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="login.html">Login</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- [REGISTER_HTML: SCRIPTS] Lucide Icons, modul JS Saku-in & inisialisasi Auth.initRegister() -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="js/utils.js?v=3"></script>
+    <script src="js/storage.js?v=3"></script>
+    <script src="js/ui.js?v=3"></script>
+    <script src="js/auth.js?v=4"></script>
+    <script src="js/backend-bridge.js?v=4"></script>
+    <script>
+      Auth.initRegister();
+    </script>
+  </body>
+</html>
