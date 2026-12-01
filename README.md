@@ -1,97 +1,220 @@
-# Saku-in — Aplikasi Manajemen Keuangan Pribadi
+# 💰 Saku-in – Personal Finance Management
 
-**Atur Uangmu, Atur Masa Depanmu.**
+## 1. Project Overview
 
-Saku-in adalah aplikasi web modern untuk pelacakan keuangan pribadi (*personal finance tracking*) dengan antarmuka bertema *glassmorphism*. Aplikasi ini telah dilengkapi dengan integrasi **Fullstack**: Frontend modern (HTML5, CSS3, Vanilla JS) dan Backend **PHP REST API + Database MySQL** via XAMPP.
+Saku-in merupakan aplikasi pengelolaan keuangan pribadi berbasis web yang dirancang untuk membantu pengguna mencatat pemasukan dan pengeluaran, mengatur anggaran, serta memantau kondisi keuangan secara lebih terstruktur.
 
----
+Aplikasi ini mengusung konsep desain modern dengan gaya *Glassmorphism*, tema Dark Blue, dan antarmuka yang minimalis serta mudah digunakan.
 
-## 🚀 Panduan Lengkap Menjalankan Aplikasi
+**Tagline:** Manage Your Money, Build Your Future.
 
-Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara penuh dari awal:
+## 2. Features
 
-### 1. Nyalakan Server XAMPP
-1. Buka aplikasi **XAMPP Control Panel** di komputer Anda.
-2. Klik tombol **Start** pada dua modul berikut:
-   - **Apache** (Server Web & PHP)
-   - **MySQL** (Server Database)
-3. Pastikan indikator kedua modul telah berwarna **hijau**.
+| Menu | Deskripsi |
+|---|---|
+| Login | Halaman masuk ke aplikasi dengan validasi email dan password. |
+| Dashboard | Menampilkan ringkasan informasi keuangan pengguna. |
+| Analytics & Reports | Menampilkan analisis dan laporan keuangan secara visual. |
+| Transactions | Halaman pencatatan pemasukan dan pengeluaran. |
+| Budget & Goals | Mengatur anggaran dan target keuangan. |
+| Settings | Menyediakan pengaturan aplikasi. |
+| Profile | Menampilkan informasi profil pengguna. |
+| Logout | Keluar dari aplikasi dan kembali ke halaman login. |
 
-### 2. Siapkan Database MySQL di phpMyAdmin
-1. Buka browser dan kunjungi:
-   ```text
-   http://localhost/phpmyadmin
-   ```
-2. Pastikan database **`sakuin_db`** sudah ada di panel sebelah kiri.
-3. *Jika belum ada*, Anda bisa membuatnya dan meng-import skema:
-   - Klik tab **SQL** di phpMyAdmin.
-   - Buka file `database.sql` di root project, copy seluruh isinya, lalu paste ke kotak SQL di phpMyAdmin.
-   - Klik tombol **Go / Kirim**.
-   - Database `sakuin_db` akan otomatis terbentuk dengan 7 tabel: `users`, `transactions`, `budgets`, `goals`, `notifications`, `password_resets`, dan `user_settings`.
+## 3. User Flow
 
-### 3. Buka Website di Browser
-Buka browser (Google Chrome, Edge, Firefox, dll.) lalu akses URL:
-```text
-http://localhost/Puan/saku-in/
+Alur penggunaan aplikasi dimulai dari halaman login. Setelah berhasil masuk, pengguna diarahkan ke dashboard dan dapat mengakses berbagai menu yang tersedia.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Login]
+    B --> C{Validasi Login}
+    C -->|Berhasil| D[Dashboard]
+    C -->|Gagal| B
+    D --> E[Analytics & Reports]
+    D --> F[Transactions]
+    D --> G[Budget & Goals]
+    D --> H[Settings]
+    D --> I[Profile]
+    E --> D
+    F --> D
+    G --> D
+    H --> D
+    I --> D
+    D --> J[Logout]
+    J --> B
 ```
 
-### 4. Masuk ke Akun (Login / Demo / Register)
-- **Akun Demo (Paling Cepat)**:
-  - Klik tombol **"Use Demo"** di halaman login, atau login manual dengan:
-    - **Email**: `demo@sakuin.id`
-    - **Password**: `demo1234`
-- **Daftar Akun Baru**:
-  - Klik link **Create Account**, isi Nama, Email, dan Password, lalu klik Submit.
+## 4. Wireframe & UI Design
 
-### 5. Menggunakan Fitur-Fitur Aplikasi
-- **Dashboard (`pages/dashboard.html`)**: Pantau total saldo bersih (*Net Balance*), ringkasan pemasukan & pengeluaran, grafik arus kas, pemakaian budget, dan progres target tabungan.
-- **Transactions (`pages/transactions.html`)**: Tambah transaksi baru (**+ Add Transaction**), edit, hapus, filter, dan cari transaksi. Setiap perubahan data **otomatis tersinkronisasi real-time ke tabel `transactions` di MySQL**.
-- **Analytics & Reports (`pages/analytics.html`)**: Analisis mendalam per kategori, perbandingan bulan ke bulan, dan fitur cetak laporan keuangan.
-- **Budget & Goals (`pages/budget-goals.html`)**: Atur batas anggaran bulanan per kategori dan buat target tujuan tabungan masa depan.
-- **Settings & Profile (`pages/settings.html` & `pages/profile.html`)**: Personalisasi profil, ubah tema (*Dark / Light Mode*), ganti mata uang, atau reset data demo.
+Perancangan antarmuka Saku-in dilakukan menggunakan Google Stitch untuk menentukan tata letak, navigasi, dan pengalaman pengguna pada setiap halaman aplikasi.
 
-### 6. Mematikan Aplikasi
-1. Klik tombol **Logout** pada menu di pojok kiri bawah website.
-2. Tutup tab browser.
-3. Buka **XAMPP Control Panel**, lalu klik tombol **Stop** pada modul **Apache** dan **MySQL**.
+Halaman yang dirancang meliputi:
 
----
+- Login Page
+- Dashboard
+- Analytics & Reports
+- Transactions
+- Budget & Goals
+- Settings
+- Profile
 
-## 📁 Struktur Folder Project
+## 5. Design System
+
+Design System Saku-in dibuat menggunakan Figma sebagai pedoman visual agar seluruh halaman memiliki tampilan yang konsisten.
+
+### 5.1 Color Palette
+
+Saku-in menggunakan kombinasi warna Dark Blue dan Royal Blue untuk menciptakan tampilan modern, profesional, dan nyaman dilihat.
+
+| Color | Hex Code | Usage |
+|---|---|---|
+| Primary | `#2563EB` | Tombol utama, CTA, dan elemen aktif |
+| Secondary | `#1E3A8A` | Warna pendukung dan aksen visual |
+| Background | `#0B1533` | Latar belakang utama |
+| Surface | `#17233D` | Card, panel, dan container |
+| Input | `#2D3D58` | Kolom input dan form |
+| Text Primary | `#E9F1FF` | Judul dan teks utama |
+| Text Secondary | `#A8B6D0` | Deskripsi dan teks pendukung |
+| Success | `#22C55E` | Indikator pemasukan dan status berhasil |
+| Danger | `#EF4444` | Indikator pengeluaran dan status gagal |
+| Warning | `#F59E0B` | Peringatan anggaran |
+| Info | `#38BDF8` | Informasi tambahan |
+
+### 5.2 Gradient
+
+Menggunakan kombinasi warna biru untuk memberikan kesan visual yang lebih dinamis.
+
+- Gradient Start: `#2563EB`
+- Gradient End: `#1E3A8A`
+
+### 5.3 Typography
+
+- Font Family: Plus Jakarta Sans
+- Heading: Bold (700)
+- Subheading: SemiBold (600)
+- Body: Regular (400)
+- Button: SemiBold (600)
+
+### 5.4 Design Style
+
+| Elemen | Deskripsi |
+|---|---|
+| Design Concept | Modern Dark UI |
+| Visual Style | Glassmorphism |
+| Primary Theme | Dark Blue |
+| Accent Color | Royal Blue |
+| Card Style | Rounded Corners |
+| Button Style | Solid Blue |
+| Input Style | Dark Slate |
+| Layout | Modern Dashboard |
+
+### 5.5 UI Components
+
+- Buttons
+- Input Fields
+- Navigation Sidebar
+- Cards
+- Modal
+- Charts
+- Form Elements
+- Navigation Menu
+
+**Figma Design:**
+
+https://www.figma.com/design/rFLYqwlyj713hIJTHcBK6N/Saku-in?node-id=0-1&t=lpj7tYa4nfMJ5Yy2-1
+
+## 6. Technologies Used
+
+Teknologi yang digunakan dalam pengembangan aplikasi Saku-in:
+
+- HTML5 – Membuat struktur halaman web.
+- CSS3 – Mengatur tampilan, layout, dan responsivitas.
+- JavaScript – Menambahkan interaktivitas pada aplikasi.
+
+## 7. Interactive Features
+
+Interaktivitas aplikasi dikembangkan menggunakan JavaScript, meliputi:
+
+- Validasi input pada halaman login.
+- Navigasi antarhalaman.
+- Interaksi komponen aplikasi.
+- Pengelolaan tampilan menu dan navigasi.
+- Visualisasi data keuangan.
+
+## 8. Responsive Design
+
+Saku-in dirancang agar dapat digunakan melalui berbagai ukuran layar, baik desktop maupun perangkat mobile.
+
+Penyesuaian tampilan meliputi:
+
+- Responsive layout.
+- Penyesuaian ukuran komponen.
+- Navigasi yang menyesuaikan ukuran layar.
+- Pengaturan grid dan card.
+
+## 9. Project Structure
 
 ```text
-Puan/
-├── README.md                 # Dokumentasi panduan lengkap aplikasi
-├── database.sql              # Skema master database MySQL (sakuin_db)
-├── api/                      # Backend REST API (PHP)
-│   ├── config.php            # Konfigurasi database MySQL, session, & helper
-│   ├── auth.php              # Endpoint autentikasi (login, register, demo, logout)
-│   └── api.php               # Endpoint REST API (transaksi, budget, goals, sync)
+saku-in/
+│
+├── login.html
+├── dashboard.html
+├── analytics.html
+├── transactions.html
+├── budget.html
+├── settings.html
+├── profile.html
+│
+├── css/
+│   └── style.css
+│
 ├── js/
-│   └── backend-bridge.js     # Script penghubung frontend ke PHP API
-└── saku-in/                  # Frontend Web App
-    ├── index.html            # Entry point (auto redirect ke Dashboard / Login)
-    ├── login.html            # Halaman Login
-    ├── register.html         # Halaman Registrasi Akun
-    ├── forgot-password.html  # Halaman Lupa Password
-    ├── README.md             # Dokumentasi frontend Saku-in
-    ├── pages/                # Halaman aplikasi terproteksi
-    │   ├── dashboard.html
-    │   ├── transactions.html
-    │   ├── analytics.html
-    │   ├── budget-goals.html
-    │   ├── profile.html
-    │   └── settings.html
-    ├── css/                  # File styling (style.css, auth.css, responsive.css)
-    ├── js/                   # Logika UI, storage, kalkulasi keuangan, bridge
-    │   └── backend-bridge.js # Script sinkronisasi real-time ke MySQL
-    └── assets/               # Aset statis & logo
+│   └── script.js
+│
+├── assets/
+│   └── images/
+│
+└── README.md
 ```
 
+*Catatan: Struktur folder di atas merupakan gambaran umum dan perlu disesuaikan dengan struktur project sebenarnya.*
+
+## 10. Installation & Usage
+
+1. Clone repository:
+
+   ```bash
+   git clone https://github.com/username/saku-in.git
+   ```
+
+2. Masuk ke direktori project:
+
+   ```bash
+   cd saku-in
+   ```
+
+3. Buka project menggunakan Visual Studio Code.
+
+4. Jalankan file `login.html` melalui browser atau menggunakan ekstensi Live Server.
+
+## 11. Live Demo
+
+Aplikasi Saku-in dapat diakses melalui tautan berikut:
+
+- **Live Website:** https://saku-in.site.je/saku-in/login.html
+- **Figma Design:** https://www.figma.com/design/rFLYqwlyj713hIJTHcBK6N/Saku-in?node-id=0-1&t=lpj7tYa4nfMJ5Yy2-1
+
+## 12. Development Status
+
+Saku-in merupakan project pengembangan aplikasi web untuk pengelolaan keuangan pribadi.
+
+Pengembangan aplikasi menggunakan HTML, CSS, dan JavaScript dengan fokus pada tampilan antarmuka, pengalaman pengguna, dan interaktivitas aplikasi.
+
+Saat ini, aplikasi masih berfokus pada pengembangan frontend dan belum terintegrasi dengan database.
+
+## 13. Developer
+
+Developed as part of a college project.
+
 ---
-
-## ⚙️ Persyaratan Sistem
-
-- **XAMPP** (dengan PHP >= 8.0 dan MySQL / MariaDB)
-- **Web Browser Modern** (Google Chrome, Microsoft Edge, Mozilla Firefox)
-- **Koneksi Internet** (Dibutuhkan saat pertama kali membuka halaman untuk memuat CDN *Chart.js*, *Lucide Icons*, dan font *Plus Jakarta Sans*).
